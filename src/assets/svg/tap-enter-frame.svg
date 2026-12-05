@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112">
+  <defs>
+    <linearGradient id="tf-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5d2" />
+      <stop offset="0.28" stop-color="#f2d182" />
+      <stop offset="0.54" stop-color="#d4a243" />
+      <stop offset="0.78" stop-color="#b5832c" />
+      <stop offset="1" stop-color="#fae2a2" />
+    </linearGradient>
+    <linearGradient id="tf-h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5cf" />
+      <stop offset="0.5" stop-color="#e5bb62" />
+      <stop offset="1" stop-color="#9f7021" />
+    </linearGradient>
+    <radialGradient id="tf-bg" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#0d1f59" stop-opacity="0.9" />
+      <stop offset="0.7" stop-color="#07133b" stop-opacity="0.92" />
+      <stop offset="1" stop-color="#030a24" stop-opacity="0.95" />
+    </radialGradient>
+    <filter id="tf-glow" x="-12%" y="-24%" width="124%" height="148%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="#f5cc70" flood-opacity="0.5" />
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+  <g filter="url(#tf-glow)">
+    <!-- Outer baroque plaque -->
+    <path
+      d="M42 22 L318 22 Q325 22 330 33 Q338 47 350 56 Q338 65 330 79 Q325 90 318 90 L42 90 Q35 90 30 79 Q22 65 10 56 Q22 47 30 33 Q35 22 42 22 Z"
+      fill="url(#tf-bg)"
+      stroke="url(#tf-g)"
+      stroke-width="2.6"
+    />
+    <!-- Inner double hairline -->
+    <path
+      d="M46 28 L314 28 Q320 28 324 37 Q331 49 341 56 Q331 63 324 75 Q320 84 314 84 L46 84 Q40 84 36 75 Q29 63 19 56 Q29 49 36 37 Q40 28 46 28 Z"
+      fill="none"
+      stroke="url(#tf-g)"
+      stroke-width="1"
+      opacity="0.88"
+    />
+    <!-- Left & right diamond tips -->
+    <path d="M4 56 L11 51.5 L16 56 L11 60.5 Z" fill="url(#tf-g)" />
+    <path d="M356 56 L349 51.5 L344 56 L349 60.5 Z" fill="url(#tf-g)" />
+    <!-- Top center baroque crest -->
+    <g transform="translate(180 22)">
+      <path d="M-34 0 C-24 0 -19 -8 -12 -8 C-7 -8 -5 -4 -7.5 -2" fill="none" stroke="url(#tf-g)" stroke-width="2" stroke-linecap="round" />
+      <path d="M34 0 C24 0 19 -8 12 -8 C7 -8 5 -4 7.5 -2" fill="none" stroke="url(#tf-g)" stroke-width="2" stroke-linecap="round" />
+      <path d="M-19 0 C-15 -11 -8 -13 -5 -8 C-3.5 -5 -6 -3 -5 -1" fill="none" stroke="url(#tf-g)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M19 0 C15 -11 8 -13 5 -8 C3.5 -5 6 -3 5 -1" fill="none" stroke="url(#tf-g)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M0 -18 C3 -12 4.2 -7 2.2 -1 L-2.2 -1 C-4.2 -7 -3 -12 0 -18 Z" fill="url(#tf-h)" />
+      <path d="M-2.5 -1 C-8 -1 -11 -5 -9.5 -8.5 C-8.4 -11 -5 -10 -5.5 -7.5 C-5.8 -6 -7 -5.5 -6 -4 C-5 -2.5 -2.8 -2.5 -2 -2.5 Z" fill="url(#tf-g)" />
+      <path d="M2.5 -1 C8 -1 11 -5 9.5 -8.5 C8.4 -11 5 -10 5.5 -7.5 C5.8 -6 7 -5.5 6 -4 C5 -2.5 2.8 -2.5 2 -2.5 Z" fill="url(#tf-g)" />
+      <circle cx="0" cy="-1.5" r="2.2" fill="#fff6d4" />
+    </g>
+    <!-- Bottom center mirrored baroque crest -->
+    <g transform="translate(180 90) scale(1 -1)">
+      <path d="M-34 0 C-24 0 -19 -8 -12 -8 C-7 -8 -5 -4 -7.5 -2" fill="none" stroke="url(#tf-g)" stroke-width="2" stroke-linecap="round" />
+      <path d="M34 0 C24 0 19 -8 12 -8 C7 -8 5 -4 7.5 -2" fill="none" stroke="url(#tf-g)" stroke-width="2" stroke-linecap="round" />
+      <path d="M-19 0 C-15 -11 -8 -13 -5 -8 C-3.5 -5 -6 -3 -5 -1" fill="none" stroke="url(#tf-g)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M19 0 C15 -11 8 -13 5 -8 C3.5 -5 6 -3 5 -1" fill="none" stroke="url(#tf-g)" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M0 -18 C3 -12 4.2 -7 2.2 -1 L-2.2 -1 C-4.2 -7 -3 -12 0 -18 Z" fill="url(#tf-h)" />
+      <path d="M-2.5 -1 C-8 -1 -11 -5 -9.5 -8.5 C-8.4 -11 -5 -10 -5.5 -7.5 C-5.8 -6 -7 -5.5 -6 -4 C-5 -2.5 -2.8 -2.5 -2 -2.5 Z" fill="url(#tf-g)" />
+      <path d="M2.5 -1 C8 -1 11 -5 9.5 -8.5 C8.4 -11 5 -10 5.5 -7.5 C5.8 -6 7 -5.5 6 -4 C5 -2.5 2.8 -2.5 2 -2.5 Z" fill="url(#tf-g)" />
+      <circle cx="0" cy="-1.5" r="2.2" fill="#fff6d4" />
+    </g>
+    <!-- Corner beads -->
+    <circle cx="38" cy="23" r="2" fill="#fff2c4" />
+    <circle cx="322" cy="23" r="2" fill="#fff2c4" />
+    <circle cx="38" cy="89" r="2" fill="#fff2c4" />
+    <circle cx="322" cy="89" r="2" fill="#fff2c4" />
+  </g>
+</svg>
