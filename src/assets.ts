@@ -3,7 +3,6 @@
  *
  *  hero/       layered pieces of the golden-arch scene (each animates independently)
  *  scenes/     palace photographs (lake palace split into building + reflection)
- *  fireworks/  individual firework bursts
  *  ornaments/  filigree corners, hanging lantern, glitter texture
  *  svg/        gold icons, dividers, frames and their moving parts
  */
@@ -25,15 +24,7 @@ import palaceLakeBuilding from "./assets/scenes/palace-lake-building.jpg";
 import palaceLakeReflection from "./assets/scenes/palace-lake-reflection.jpg";
 import palaceIndia from "./assets/scenes/palace-india.jpg";
 import entryTerrace from "./assets/scenes/entry-terrace.jpg";
-
-// fireworks
-import fwA from "./assets/fireworks/fw-a.jpg";
-import fwB from "./assets/fireworks/fw-b.jpg";
-import fwC from "./assets/fireworks/fw-c.jpg";
-import fwD from "./assets/fireworks/fw-d.jpg";
-import fwE from "./assets/fireworks/fw-e.jpg";
-import fwPurple from "./assets/fireworks/firework-purple.jpg";
-import fwCluster from "./assets/fireworks/fireworks-cluster.jpg";
+import celebrateBg from "./assets/scenes/celebrate-bg.jpg";
 
 // ornaments
 import corner from "./assets/ornaments/corner.webp";
@@ -82,8 +73,7 @@ export const ASSETS = {
     fairy: heroFairy,
     stars: starDust,
   },
-  scenes: { palaceLakeBuilding, palaceLakeReflection, palaceIndia, entryTerrace },
-  fireworks: { a: fwA, b: fwB, c: fwC, d: fwD, e: fwE, purple: fwPurple, cluster: fwCluster },
+  scenes: { palaceLakeBuilding, palaceLakeReflection, palaceIndia, entryTerrace, celebrateBg },
   ornaments: { corner, lantern, glitter },
   svg: {
     calendar,

@@ -1,10 +1,39 @@
-import { useCallback, type CSSProperties } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { ASSETS, EVENT, u } from "../lib";
 import { newYearMusic } from "../utils/newYearMusic";
-import { Firework, Spark, Stars } from "./Decor";
+import { Firework, Lantern, Spark, Stars } from "./Decor";
 import { CalendarIcon, ClockIcon, PinIcon } from "./Icons";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+type EntryLamp = {
+  x: string;
+  y: string;
+  size: number;
+  swing?: boolean;
+  delay: number;
+  dur: number;
+};
+
+const ENTRY_LAMPS: EntryLamp[] = [
+  // Top-right draped curtain hanging lanterns
+  { x: "84.5%", y: "19.5%", size: 22, swing: true, delay: -0.4, dur: 4.8 },
+  { x: "90.8%", y: "27.2%", size: 23, swing: true, delay: -2.1, dur: 5.4 },
+  // Left golden tree hanging lanterns
+  { x: "6.5%", y: "55.2%", size: 17, swing: true, delay: -1.1, dur: 5.0 },
+  { x: "12.1%", y: "51.6%", size: 16, swing: true, delay: -2.8, dur: 4.6 },
+  { x: "16.9%", y: "53.5%", size: 15, swing: true, delay: -0.7, dur: 5.6 },
+  // Foreground terrace & balustrade lanterns + lotus candles
+  { x: "4.8%", y: "76.8%", size: 22, delay: -0.5, dur: 3.1 },
+  { x: "13.8%", y: "79.0%", size: 14, delay: -1.7, dur: 2.8 },
+  { x: "58.6%", y: "71.5%", size: 13, delay: -0.9, dur: 3.4 },
+  { x: "70.6%", y: "71.5%", size: 14, delay: -2.2, dur: 3.0 },
+  { x: "86.7%", y: "71.6%", size: 15, delay: -1.3, dur: 3.2 },
+  { x: "97.5%", y: "71.5%", size: 13, delay: -2.6, dur: 2.9 },
+  { x: "75.5%", y: "84.2%", size: 16, delay: -0.6, dur: 3.5 },
+  { x: "92.5%", y: "85.0%", size: 18, delay: -1.9, dur: 3.3 },
+  { x: "80.2%", y: "95.3%", size: 20, delay: -2.5, dur: 3.6 },
+];
 
 function FleurDivider({ width = 46, delay = 0 }: { width?: number; delay?: number }) {
   return (
@@ -26,14 +55,26 @@ export function EntryGate({
   onEnter: () => void;
   exiting?: boolean;
 }) {
+  const [lampFlare, setLampFlare] = useState(false);
+
+  useEffect(() => {
+    if (!lampFlare) return;
+    const t = window.setTimeout(() => setLampFlare(false), 750);
+    return () => window.clearTimeout(t);
+  }, [lampFlare]);
+
   const handleEnter = useCallback(() => {
     if (exiting) return;
+    setLampFlare(true);
     newYearMusic.start();
     onEnter();
   }, [exiting, onEnter]);
 
   return (
-    <div className={`entry-backdrop entry-backdrop--embedded${exiting ? " is-exiting" : ""}`}>
+    <div
+      className={`entry-backdrop entry-backdrop--embedded${exiting ? " is-exiting" : ""}${lampFlare || exiting ? " is-lamp-flare" : ""}`}
+      onPointerDown={() => setLampFlare(true)}
+    >
       <Stars seed={91} count={28} area={{ x0: 2, x1: 98, y0: 2, y1: 98 }} />
 
       <section
@@ -64,11 +105,29 @@ export function EntryGate({
         <Firework kind="b" x="67%" y="10.5%" size={25} hue={175} bright={1.15} delay={-3.1} dur={5.6} o1={0.72} o2={1} />
         <Firework kind="a" x="90%" y="42%" size={24} hue={175} bright={1.2} delay={-1.1} dur={6} o1={0.72} o2={1} />
 
-        {/* Warm ambient glows over curtain lanterns, tree lanterns, and lotus candles */}
-        <span className="entry-lantern-glow" style={{ left: "84.5%", top: "20%", width: u(20), height: u(20) }} aria-hidden />
-        <span className="entry-lantern-glow" style={{ left: "90.5%", top: "27.5%", width: u(20), height: u(20), animationDelay: "-1.5s" }} aria-hidden />
-        <span className="entry-lantern-glow" style={{ left: "12%", top: "51.5%", width: u(16), height: u(16), animationDelay: "-0.8s" }} aria-hidden />
-        <span className="entry-lantern-glow" style={{ left: "90%", top: "85%", width: u(18), height: u(18), animationDelay: "-2.1s" }} aria-hidden />
+        {/* Swaying golden lantern accent in upper-left sky */}
+        <Lantern left="3.5%" chain={10} width={7.2} delay={-1.4} dur={6.4} />
+
+        {/* Swinging & glowing lamp halos + candle cores across curtain, tree, terrace & lotus lamps */}
+        {ENTRY_LAMPS.map((lamp, idx) => (
+          <span
+            key={idx}
+            className={`entry-lantern-glow${lamp.swing ? " is-swinging" : ""}`}
+            style={
+              {
+                left: lamp.x,
+                top: lamp.y,
+                width: u(lamp.size),
+                height: u(lamp.size),
+                "--delay": `${lamp.delay}s`,
+                "--dur": `${lamp.dur}s`,
+              } as CSSProperties
+            }
+            aria-hidden
+          >
+            <span className="entry-lamp-core" />
+          </span>
+        ))}
 
         {/* Twinkling glints on floor & water */}
         <Spark x="18%" y="76%" size={4.5} delay={0.4} dur={3.4} />

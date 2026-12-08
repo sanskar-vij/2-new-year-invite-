@@ -27,7 +27,7 @@ type BurstParticle = {
   decay: number;
   drag: number;
   gravity: number;
-  spriteIdx: 0 | 1 | 2; // 0 = metallic gold, 1 = champagne white-gold, 2 = deep azure accent
+  spriteIdx: number; // 0=gold, 1=champagne, 2=sapphire, 3=purple, 4=ruby, 5=emerald
   twinklePhase: number;
   twinkleSpeed: number;
   trail: TrailPt[];
@@ -51,17 +51,17 @@ type SparkParticle = {
 
 function createGlowSprite(inner: string, mid: string, outer: string) {
   const c = document.createElement("canvas");
-  c.width = 48;
-  c.height = 48;
+  c.width = 96;
+  c.height = 96;
   const g = c.getContext("2d");
   if (!g) return c;
-  const grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  const grad = g.createRadialGradient(48, 48, 0, 48, 48, 48);
   grad.addColorStop(0, inner);
-  grad.addColorStop(0.22, mid);
+  grad.addColorStop(0.18, mid);
   grad.addColorStop(0.55, outer);
   grad.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = grad;
-  g.fillRect(0, 0, 48, 48);
+  g.fillRect(0, 0, 96, 96);
   return c;
 }
 
@@ -97,7 +97,7 @@ export function FireworkTransitionOverlay() {
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(1, rect.width || window.innerWidth);
       const h = Math.max(1, rect.height || window.innerHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.25), 1.8);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -111,9 +111,20 @@ export function FireworkTransitionOverlay() {
     window.addEventListener("resize", onResize, { passive: true });
 
     const sprites = [
-      createGlowSprite("rgba(255,244,200,1)", "rgba(242,194,82,0.8)", "rgba(212,154,42,0.18)"),
-      createGlowSprite("rgba(255,255,250,1)", "rgba(255,236,184,0.85)", "rgba(255,214,120,0.16)"),
-      createGlowSprite("rgba(230,242,255,0.95)", "rgba(120,170,255,0.55)", "rgba(50,95,210,0.1)"),
+      createGlowSprite("rgba(255,250,230,1)", "rgba(252,202,76,0.9)", "rgba(218,136,24,0.22)"),
+      createGlowSprite("rgba(255,255,255,1)", "rgba(255,240,196,0.92)", "rgba(245,204,112,0.2)"),
+      createGlowSprite("rgba(240,248,255,1)", "rgba(92,175,255,0.92)", "rgba(38,108,255,0.24)"),
+      createGlowSprite("rgba(255,242,255,1)", "rgba(224,96,255,0.9)", "rgba(154,48,242,0.24)"),
+      createGlowSprite("rgba(255,240,245,1)", "rgba(255,78,118,0.9)", "rgba(210,28,72,0.24)"),
+      createGlowSprite("rgba(240,255,250,1)", "rgba(72,245,188,0.9)", "rgba(20,185,135,0.22)"),
+    ];
+    const trailRgb = [
+      "252,198,74",
+      "255,244,210",
+      "104,182,255",
+      "226,108,255",
+      "255,86,126",
+      "82,242,190",
     ];
 
     const perf = getPerformanceScale();
@@ -171,61 +182,61 @@ export function FireworkTransitionOverlay() {
       count: number,
       radiusScale: number,
       spawnTime: number,
-      allowBlueAccent: boolean
+      outerIdx: number,
+      innerIdx: number,
+      accentIdx: number
     ) => {
       for (let i = 0; i < count; i++) {
         const ringRoll = i % 10;
-        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+        const uSphere = Math.random() * 2 - 1;
+        const theta = Math.random() * Math.PI * 2;
+        const sinPhi = Math.sqrt(Math.max(0, 1 - uSphere * uSphere));
+        const dx = sinPhi * Math.cos(theta);
+        const dy = sinPhi * Math.sin(theta);
+
         const speedBase = minDim * radiusScale;
         const speed =
           ringRoll < 5
-            ? speedBase * (0.72 + Math.random() * 0.48)
+            ? speedBase * (0.94 + Math.random() * 0.5)
             : ringRoll < 8
-              ? speedBase * (0.42 + Math.random() * 0.34)
-              : speedBase * (0.14 + Math.random() * 0.28);
+              ? speedBase * (0.56 + Math.random() * 0.36)
+              : speedBase * (0.28 + Math.random() * 0.24);
 
-        const spriteIdx: 0 | 1 | 2 =
-          ringRoll >= 8
-            ? 1
-            : allowBlueAccent && ringRoll === 6 && Math.random() > 0.45
-              ? 2
-              : Math.random() > 0.26
-                ? 0
-                : 1;
+        const spriteIdx = ringRoll >= 8 ? innerIdx : ringRoll === 5 || ringRoll === 7 ? accentIdx : outerIdx;
 
         burstParticles.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - minDim * 0.04,
-          size: ringRoll < 5 ? 6 + Math.random() * 6 : 4 + Math.random() * 5,
+          x: cx + dx * 6,
+          y: cy + dy * 6,
+          vx: dx * speed,
+          vy: dy * speed - minDim * 0.04,
+          size: ringRoll < 5 ? 3.2 + Math.random() * 2.6 : 2.5 + Math.random() * 2.2,
           alpha: 0.94 + Math.random() * 0.06,
-          decay: ringRoll < 5 ? 0.52 + Math.random() * 0.26 : 0.66 + Math.random() * 0.32,
-          drag: ringRoll < 5 ? 0.952 : 0.942,
-          gravity: minDim * (0.28 + Math.random() * 0.12),
+          decay: ringRoll < 5 ? 0.48 + Math.random() * 0.24 : 0.62 + Math.random() * 0.28,
+          drag: ringRoll < 5 ? 0.968 : 0.958,
+          gravity: minDim * (0.22 + Math.random() * 0.1),
           spriteIdx,
           twinklePhase: Math.random() * Math.PI * 2,
           twinkleSpeed: 0.015 + Math.random() * 0.025,
-          trail: [{ x: cx, y: cy }],
-          maxTrail: ringRoll < 5 ? 7 : 4,
+          trail: [{ x: cx + dx * 6, y: cy + dy * 6 }],
+          maxTrail: ringRoll < 5 ? 13 : 8,
           spawnTime,
         });
       }
     };
 
-    // Main golden explosion + 2 flanking explosions
-    addBurst(originX, originY, Math.round(420 * perf), 0.82, 1180, false);
-    addBurst(w * 0.22, h * 0.19, Math.round(135 * perf), 0.38, 1440, true);
-    addBurst(w * 0.78, h * 0.22, Math.round(135 * perf), 0.36, 1640, true);
+    // Main gold + ruby + champagne explosion, left purple + rose-gold, right sapphire + emerald
+    addBurst(originX, originY, Math.round(440 * perf), 0.84, 1180, 0, 4, 1);
+    addBurst(w * 0.22, h * 0.19, Math.round(145 * perf), 0.4, 1440, 3, 1, 4);
+    addBurst(w * 0.78, h * 0.22, Math.round(145 * perf), 0.38, 1640, 2, 5, 1);
 
-    // Secondary crackling star-cluster sub-pops inside the golden canopy (1.76s - 2.05s)
+    // Secondary crackling star-cluster sub-pops (1.76s - 2.05s)
     const crackleCenters = [
-      { x: w * 0.36, y: h * 0.31, t: 1760 },
-      { x: w * 0.64, y: h * 0.3, t: 1880 },
-      { x: w * 0.5, y: h * 0.18, t: 1980 },
+      { x: w * 0.36, y: h * 0.31, t: 1760, o: 0, i: 1, a: 4 },
+      { x: w * 0.64, y: h * 0.3, t: 1880, o: 2, i: 1, a: 5 },
+      { x: w * 0.5, y: h * 0.18, t: 1980, o: 3, i: 1, a: 0 },
     ];
     for (const cc of crackleCenters) {
-      addBurst(cc.x, cc.y, Math.round(48 * perf), 0.24, cc.t, false);
+      addBurst(cc.x, cc.y, Math.round(54 * perf), 0.26, cc.t, cc.o, cc.i, cc.a);
     }
 
     // Lingering champagne-gold bokeh embers during page reveal (2.15s - 3.20s)
@@ -373,27 +384,19 @@ export function FireworkTransitionOverlay() {
       // ----------------------------------------------------------------
       // C. Detonation Core Flash + Expanding Golden Shockwave Halo
       // ----------------------------------------------------------------
-      if (elapsed >= 1180 && elapsed <= 1820) {
-        const fp = (elapsed - 1180) / 640;
-        const flashAlpha = Math.pow(1 - fp, 2.2) * 0.74;
-        const flashRadius = minDim * (0.24 + fp * 0.48);
+      if (elapsed >= 1180 && elapsed <= 1560) {
+        const fp = (elapsed - 1180) / 380;
+        const flashAlpha = Math.pow(1 - fp, 2.2) * 0.42;
+        const flashRadius = minDim * (0.14 + fp * 0.28);
         ctx.globalAlpha = flashAlpha;
         ctx.drawImage(sprites[1], originX - flashRadius, originY - flashRadius, flashRadius * 2, flashRadius * 2);
-        ctx.globalAlpha = flashAlpha * 0.65;
-        ctx.drawImage(
-          sprites[0],
-          originX - flashRadius * 1.4,
-          originY - flashRadius * 1.4,
-          flashRadius * 2.8,
-          flashRadius * 2.8
-        );
 
         // Soft expanding golden shockwave ring
-        if (fp < 0.78) {
-          const ringP = fp / 0.78;
+        if (fp < 0.85) {
+          const ringP = fp / 0.85;
           const ringR = minDim * (0.06 + ringP * 0.42);
-          ctx.strokeStyle = `rgba(255, 232, 168, ${((1 - ringP) * 0.32).toFixed(3)})`;
-          ctx.lineWidth = 2.2 * (1 - ringP * 0.6);
+          ctx.strokeStyle = `rgba(255, 232, 168, ${((1 - ringP) * 0.28).toFixed(3)})`;
+          ctx.lineWidth = 1.8 * (1 - ringP * 0.6);
           ctx.beginPath();
           ctx.arc(originX, originY, ringR, 0, Math.PI * 2);
           ctx.stroke();
@@ -425,24 +428,31 @@ export function FireworkTransitionOverlay() {
 
           if (pt.trail.length > 1) {
             ctx.lineCap = "round";
-            ctx.lineWidth = Math.max(0.8, pt.size * 0.22);
-            ctx.strokeStyle =
-              pt.spriteIdx === 2
-                ? `rgba(145, 190, 255, ${(a * 0.55).toFixed(3)})`
-                : pt.spriteIdx === 1
-                  ? `rgba(255, 244, 205, ${(a * 0.72).toFixed(3)})`
-                  : `rgba(242, 195, 88, ${(a * 0.68).toFixed(3)})`;
+            const rgb = trailRgb[pt.spriteIdx] ?? trailRgb[0];
+            const lastIdx = pt.trail.length - 1;
+            const midIdx = lastIdx >> 1;
+            const tailPt = pt.trail[0];
+            const midPt = pt.trail[midIdx];
+            const headPt = pt.trail[lastIdx];
+
+            ctx.strokeStyle = `rgba(${rgb},${(a * 0.44).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.95, pt.size * 0.46);
             ctx.beginPath();
-            ctx.moveTo(pt.trail[0].x, pt.trail[0].y);
-            for (let t = 1; t < pt.trail.length; t++) {
-              ctx.lineTo(pt.trail[t].x, pt.trail[t].y);
-            }
+            ctx.moveTo(tailPt.x, tailPt.y);
+            ctx.lineTo(headPt.x, headPt.y);
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(255,252,242,${(a * 0.86).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.48, pt.size * 0.18);
+            ctx.beginPath();
+            ctx.moveTo(midPt.x, midPt.y);
+            ctx.lineTo(headPt.x, headPt.y);
             ctx.stroke();
           }
 
           ctx.globalAlpha = a;
-          const half = pt.size * 0.5;
-          ctx.drawImage(sprites[pt.spriteIdx], pt.x - half, pt.y - half, pt.size, pt.size);
+          const head = pt.size * 1.65;
+          ctx.drawImage(sprites[pt.spriteIdx], pt.x - head * 0.5, pt.y - head * 0.5, head, head);
         }
       }
 

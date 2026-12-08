@@ -44,9 +44,60 @@ function Panel({
   );
 }
 
+interface LampSpec {
+  x: string;
+  y: string;
+  size: number;
+  delay: number;
+  dur: number;
+  swing?: boolean;
+}
+
+function PageLamps({ lamps }: { lamps: readonly LampSpec[] }) {
+  return (
+    <>
+      {lamps.map((lamp, idx) => (
+        <span
+          key={idx}
+          className={`entry-lantern-glow${lamp.swing ? " is-swinging" : ""}`}
+          style={
+            {
+              left: lamp.x,
+              top: lamp.y,
+              width: u(lamp.size),
+              height: u(lamp.size),
+              "--delay": `${lamp.delay}s`,
+              "--dur": `${lamp.dur}s`,
+            } as CSSProperties
+          }
+          aria-hidden
+        >
+          <span className="entry-lamp-core" />
+        </span>
+      ))}
+    </>
+  );
+}
+
 /* =====================================================================
    1 · YOU'RE INVITED — golden arch, New Year Party, glitter 2027
    ===================================================================== */
+const HERO_LAMPS: readonly LampSpec[] = [
+  // Swinging ambient halos behind the left & right column sconces
+  { x: "8.3%", y: "calc(100% - 78.5cqw)", size: 22, delay: -0.3, dur: 3.4, swing: true },
+  { x: "91.8%", y: "calc(100% - 78.5cqw)", size: 22, delay: -1.9, dur: 3.7, swing: true },
+  // Archway eave uplights & column capital glows
+  { x: "23%", y: "calc(100% - 108cqw)", size: 11, delay: -0.7, dur: 2.8 },
+  { x: "77%", y: "calc(100% - 108cqw)", size: 11, delay: -1.6, dur: 3.0 },
+  { x: "7.2%", y: "calc(100% - 54cqw)", size: 13, delay: -1.1, dur: 2.9 },
+  { x: "92.8%", y: "calc(100% - 54cqw)", size: 13, delay: -2.4, dur: 3.1 },
+  // Foreground golden terrace floor diya / lantern glows
+  { x: "11.5%", y: "calc(100% - 14cqw)", size: 12, delay: -0.5, dur: 2.6 },
+  { x: "88.5%", y: "calc(100% - 14cqw)", size: 12, delay: -1.8, dur: 2.8 },
+  { x: "26%", y: "calc(100% - 25cqw)", size: 9, delay: -1.2, dur: 2.5 },
+  { x: "74%", y: "calc(100% - 25cqw)", size: 9, delay: -2.2, dur: 2.7 },
+];
+
 export function HeroPanel() {
   return (
     <Panel className="panel-hero" label="You're invited to our New Year Party 2027">
@@ -67,11 +118,14 @@ export function HeroPanel() {
       <img className="hero-fairy" src={H.fairy} alt="" aria-hidden draggable={false} />
       <span className="hero-lamp l" aria-hidden />
       <span className="hero-lamp r" aria-hidden />
+      <PageLamps lamps={HERO_LAMPS} />
       <div className="hero-lantern-wrap l enter-lantern" aria-hidden>
         <img className="hero-lantern" src={H.lanternL} alt="" draggable={false} />
+        <span className="entry-lamp-core hero-sconce-core" />
       </div>
       <div className="hero-lantern-wrap r enter-lantern" aria-hidden style={{ "--delay": "-2.4s" } as CSSProperties}>
         <img className="hero-lantern" src={H.lanternR} alt="" draggable={false} />
+        <span className="entry-lamp-core hero-sconce-core" style={{ "--delay": "-1.2s" } as CSSProperties} />
       </div>
 
       <Stars seed={11} count={24} area={{ x0: 22, x1: 78, y0: 14, y1: 56 }} />
@@ -80,8 +134,6 @@ export function HeroPanel() {
       <Firework kind="b" x="10%" y="8cqw" size={18} delay={-1} o1={0.6} o2={1} />
       <Firework kind="a" x="90%" y="10cqw" size={17} delay={-2.6} o1={0.6} o2={1} />
       <Firework kind="purple" x="50%" y="31cqw" size={24} delay={-0.4} dur={6} o1={0.5} o2={0.92} />
-      <Firework kind="e" burst x="38%" y="40cqw" size={16} delay={1.4} dur={7.5} />
-      <Firework kind="c" burst x="66%" y="27cqw" size={14} delay={4.2} dur={7.5} />
 
       {/* small bursts flanking 2027 */}
       <Firework kind="b" x="20%" y="calc(100% - 48.6cqw - var(--u) * 35)" size={16} delay={-1.8} o1={0.7} />
@@ -160,19 +212,40 @@ function Year2027() {
 /* =====================================================================
    2 · UNFORGETTABLE EVENING — palace by the lake + event details
    ===================================================================== */
+const DETAILS_FRAME_LAMPS: readonly LampSpec[] = [
+  // Swinging halos aligned with DetailsPanel's hanging left & right lanterns
+  { x: "10.7%", y: "calc(var(--u) * 26.5)", size: 16, delay: -1.2, dur: 4.4, swing: true },
+  { x: "87.8%", y: "calc(var(--u) * 22.0)", size: 16, delay: -3.1, dur: 4.8, swing: true },
+  // Warm lower terrace corner lamps flanking the closing invitation line
+  { x: "9.2%", y: "88.2%", size: 13, delay: -0.6, dur: 2.9 },
+  { x: "90.8%", y: "88.2%", size: 13, delay: -1.9, dur: 3.1 },
+];
+
+const DETAILS_LAKE_LAMPS: readonly LampSpec[] = [
+  // Illuminated lake palace dome, spires, and waterfront arcade lamps
+  { x: "50.0%", y: "44.0%", size: 10, delay: -0.3, dur: 2.7 },
+  { x: "34.5%", y: "53.0%", size: 8, delay: -1.4, dur: 3.0 },
+  { x: "71.8%", y: "48.0%", size: 9, delay: -2.1, dur: 2.8 },
+  { x: "30.5%", y: "86.0%", size: 8, delay: -0.8, dur: 2.5 },
+  { x: "40.0%", y: "86.5%", size: 9, delay: -1.7, dur: 2.6 },
+  { x: "50.0%", y: "85.5%", size: 11, delay: -0.4, dur: 2.4 },
+  { x: "60.0%", y: "86.5%", size: 9, delay: -2.3, dur: 2.7 },
+  { x: "69.5%", y: "86.0%", size: 8, delay: -1.1, dur: 2.5 },
+];
+
 export function DetailsPanel() {
   return (
     <Panel label="Event details">
       <Stars seed={23} count={34} area={{ x0: 4, x1: 96, y0: 2, y1: 36 }} />
 
-      <Firework kind="purple" x="71%" y={u(11)} size={37} dur={6} o1={0.72} />
-      <Firework kind="e" x="25%" y={u(27)} size={21} delay={-2} o1={0.75} />
-      <Firework kind="b" x="47%" y={u(2)} size={15} delay={-3.2} o1={0.6} o2={0.95} />
-      <Firework kind="a" x="9%" y={u(86)} size={15} delay={-1.2} o1={0.7} />
-      <Firework kind="d" burst x="88%" y={u(46)} size={16} delay={2.2} dur={6.5} />
+      <Firework kind="purple" x="71%" y={u(11)} size={34} dur={6} o1={0.72} />
+      <Firework kind="e" x="25%" y={u(27)} size={22} delay={-2} o1={0.75} />
+      <Firework kind="a" x="9%" y={u(86)} size={16} delay={-1.2} o1={0.7} />
+      <Firework kind="d" burst x="88%" y={u(46)} size={17} delay={2.2} dur={6.5} />
 
       <Lantern left="calc(10.7cqw - var(--u) * 5)" chain={21} width={10} delay={-1.2} />
       <Lantern right="calc(12.2cqw - var(--u) * 5)" chain={16.5} width={10} delay={-4} dur={8} />
+      <PageLamps lamps={DETAILS_FRAME_LAMPS} />
 
       <div className="col">
         <Gap min={31} grow={3.8} />
@@ -197,6 +270,7 @@ export function DetailsPanel() {
             <img src={ASSETS.scenes.palaceLakeReflection} alt="" draggable={false} className="lake-reflection" />
             <span className="lake-shimmer" aria-hidden />
             <img src={ASSETS.scenes.palaceLakeBuilding} alt="" draggable={false} className="lake-building" />
+            <PageLamps lamps={DETAILS_LAKE_LAMPS} />
           </div>
         </div>
 
@@ -265,19 +339,90 @@ const HIGHLIGHTS = [
   { label: "Exciting Games\n& Prizes", Icon: GiftIcon },
 ];
 
+const CHANDELIERS = [
+  { x: "4.5%", y: "9.5%", size: 17, delay: -0.5, dur: 5.4 },
+  { x: "20.5%", y: "18.2%", size: 17, delay: -1.8, dur: 4.8 },
+  { x: "50.2%", y: "11.8%", size: 22, delay: -0.9, dur: 5.8 },
+  { x: "80.5%", y: "19.2%", size: 17, delay: -2.4, dur: 5.1 },
+  { x: "95.5%", y: "10.5%", size: 17, delay: -1.3, dur: 5.5 },
+];
+
+const CELEBRATE_LAMPS = [
+  // Left & right balustrade pedestal Moroccan lanterns
+  { x: "9.0%", y: "66.8%", size: 19, delay: -0.4, dur: 3.1 },
+  { x: "91.2%", y: "66.8%", size: 19, delay: -1.7, dur: 3.3 },
+  // Left & right marble floor lanterns
+  { x: "20.8%", y: "84.5%", size: 16, delay: -0.9, dur: 2.9 },
+  { x: "79.8%", y: "84.5%", size: 16, delay: -2.1, dur: 3.2 },
+  // Left & right pillar candles on marble terrace
+  { x: "15.6%", y: "86.2%", size: 9, delay: -0.6, dur: 2.5 },
+  { x: "29.0%", y: "87.2%", size: 8, delay: -1.4, dur: 2.7 },
+  { x: "74.2%", y: "86.5%", size: 8, delay: -2.5, dur: 2.6 },
+  { x: "84.4%", y: "85.8%", size: 9, delay: -1.1, dur: 2.8 },
+];
+
+const FLAME_OFFSETS = [
+  { x: "24%", y: "52%", d: -0.2 },
+  { x: "42%", y: "48%", d: -1.1 },
+  { x: "58%", y: "48%", d: -0.7 },
+  { x: "76%", y: "52%", d: -1.6 },
+];
+
 export function CelebratePanel() {
   return (
     <Panel label="Let's celebrate — what to expect">
-      <Stars seed={37} count={34} area={{ x0: 4, x1: 96, y0: 2, y1: 96 }} />
+      <img
+        src={ASSETS.scenes.celebrateBg}
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="celebrate-bg"
+      />
+      <div className="celebrate-scrim" aria-hidden />
+      <div className="celebrate-water-shimmer" aria-hidden />
+      <Stars seed={37} count={26} area={{ x0: 8, x1: 92, y0: 14, y1: 72 }} />
 
-      <Firework kind="e" x="32%" y={u(14)} size={38} dur={5.6} o1={0.8} />
-      <Firework kind="c" x="75%" y={u(13)} size={36} delay={-2} dur={6.2} o1={0.8} />
-      <Firework kind="b" x="9%" y={u(37)} size={19} delay={-1.4} o1={0.7} />
-      <Firework kind="a" x="91%" y={u(58)} size={18} delay={-3} o1={0.7} />
-      <Firework kind="d" x="8%" y={u(69)} size={16} delay={-0.6} o1={0.6} o2={0.95} />
-      <Firework kind="a" x="12%" y="calc(100% - var(--u) * 50)" size={29} delay={-2.2} o1={0.75} />
-      <Firework kind="b" x="88%" y="calc(100% - var(--u) * 60)" size={24} delay={-1} o1={0.75} />
-      <Firework kind="purple" burst x="56%" y={u(5)} size={17} delay={1} dur={7} />
+      {/* Animated swinging chandeliers & flickering candle flames */}
+      {CHANDELIERS.map((ch, idx) => (
+        <div
+          key={idx}
+          className="celebrate-chandelier"
+          style={
+            {
+              left: ch.x,
+              top: ch.y,
+              width: u(ch.size),
+              height: u(ch.size),
+              "--delay": `${ch.delay}s`,
+              "--dur": `${ch.dur}s`,
+            } as CSSProperties
+          }
+          aria-hidden
+        >
+          <span className="celebrate-chandelier-glow" />
+          {FLAME_OFFSETS.map((fl, fIdx) => (
+            <span
+              key={fIdx}
+              className="chandelier-flame"
+              style={{ left: fl.x, top: fl.y, "--delay": `${ch.delay + fl.d}s` } as CSSProperties}
+            />
+          ))}
+        </div>
+      ))}
+
+      {/* Animated terrace & balustrade lanterns and pillar candles */}
+      <PageLamps lamps={CELEBRATE_LAMPS} />
+
+      {/* Archway fairy-light sparkles */}
+      <Spark x="36%" y="7%" size={4.2} delay={0.3} dur={2.8} />
+      <Spark x="64%" y="7%" size={4.2} delay={1.6} dur={3.1} />
+      <Spark x="15%" y="14%" size={3.8} delay={0.9} dur={3.3} />
+      <Spark x="86%" y="14%" size={3.8} delay={2.1} dur={2.9} />
+
+      <Firework kind="e" x="29%" y={u(26)} size={28} dur={5.6} o1={0.8} />
+      <Firework kind="c" x="73%" y={u(24)} size={26} delay={-2} dur={6.2} o1={0.8} />
+      <Firework kind="purple" x="14%" y={u(48)} size={20} delay={-1.4} o1={0.72} />
+      <Firework kind="a" x="88%" y={u(56)} size={20} delay={-3} o1={0.72} />
 
       <div className="col">
         <Gap min={35} grow={3} />
@@ -333,10 +478,30 @@ export function CelebratePanel() {
 /* =====================================================================
    4 · RSVP — contact + palace + regards
    ===================================================================== */
+const RSVP_FRAME_LAMPS: readonly LampSpec[] = [
+  // Swinging upper lantern halos flanking the RSVP medallion
+  { x: "8.1%", y: "calc(var(--u) * 16.5)", size: 15, delay: -0.8, dur: 4.5, swing: true },
+  { x: "91.9%", y: "calc(var(--u) * 19.5)", size: 15, delay: -2.7, dur: 4.9, swing: true },
+  // Mid-card sconce lamps flanking the contact section
+  { x: "8.5%", y: "54.5%", size: 12, delay: -1.1, dur: 3.0 },
+  { x: "91.5%", y: "54.5%", size: 12, delay: -2.3, dur: 3.2 },
+];
+
+const RSVP_PALACE_LAMPS: readonly LampSpec[] = [
+  // Palace dome & upper facade arch warm lamp glows
+  { x: "50.0%", y: "43.0%", size: 12, delay: -0.5, dur: 2.8 },
+  { x: "35.5%", y: "56.0%", size: 9, delay: -1.6, dur: 3.1 },
+  { x: "64.5%", y: "56.0%", size: 9, delay: -2.4, dur: 2.9 },
+];
+
 export function RsvpPanel({ onRsvp }: { onRsvp: () => void }) {
   return (
     <Panel label="RSVP">
       <Stars seed={41} count={30} area={{ x0: 4, x1: 96, y0: 2, y1: 60 }} />
+
+      <Lantern left="4%" chain={12} width={8.2} delay={-0.8} dur={6.8} />
+      <Lantern right="4%" chain={15} width={8.2} delay={-3.2} dur={7.2} />
+      <PageLamps lamps={RSVP_FRAME_LAMPS} />
 
       <Firework
         kind="cluster"
@@ -351,10 +516,9 @@ export function RsvpPanel({ onRsvp }: { onRsvp: () => void }) {
           maskImage: "linear-gradient(180deg, #000 72%, transparent 97%)",
         }}
       />
-      <Firework kind="d" x="94%" y={u(63)} size={24} delay={-2} o1={0.7} />
+      <Firework kind="d" x="94%" y={u(63)} size={22} delay={-2} o1={0.7} />
       <Firework kind="b" x="6%" y={u(80)} size={19} delay={-1} o1={0.7} />
       <Firework kind="c" x="93%" y={u(30)} size={18} delay={-3} o1={0.65} />
-      <Firework kind="e" burst x="13%" y={u(9)} size={19} delay={2.6} dur={6.5} />
 
       <div className="col">
         <Gap min={31} grow={3} />
@@ -407,6 +571,7 @@ export function RsvpPanel({ onRsvp }: { onRsvp: () => void }) {
         <div className="palace-block" style={{ height: u(47) }}>
           <div className="palace-img palace-india enter-palace" role="img" aria-label="A grand illuminated palace with gardens at night">
             <img src={IMG.palaceIndia} alt="" draggable={false} className="india-building" />
+            <PageLamps lamps={RSVP_PALACE_LAMPS} />
             {[
               [30.7, 94],
               [39.3, 80.6],
@@ -420,7 +585,9 @@ export function RsvpPanel({ onRsvp }: { onRsvp: () => void }) {
                 className="garden-lamp"
                 style={{ left: `${x}%`, top: `${y}%`, "--delay": `${-i * 0.55}s` } as CSSProperties}
                 aria-hidden
-              />
+              >
+                <span className="entry-lamp-core" />
+              </span>
             ))}
           </div>
         </div>

@@ -4,9 +4,6 @@ export { ASSETS };
 
 export const IMG = {
   palaceIndia: ASSETS.scenes.palaceIndia,
-  fw: ASSETS.fireworks,
-  fwPurple: ASSETS.fireworks.purple,
-  fwCluster: ASSETS.fireworks.cluster,
   glitter: ASSETS.ornaments.glitter,
   corner: ASSETS.ornaments.corner,
   lantern: ASSETS.ornaments.lantern,

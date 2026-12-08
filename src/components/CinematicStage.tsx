@@ -264,6 +264,7 @@ export function CinematicStage({
         })}
 
         <AmbientEmbers />
+        {transition?.mode === "firework" && <div className="c-blur-veil" aria-hidden />}
       </div>
 
       {/* Full-screen firework launch & explosion transition overlay */}

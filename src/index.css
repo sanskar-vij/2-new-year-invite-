@@ -184,11 +184,6 @@ body {
   pointer-events: none;
   mix-blend-mode: screen;
   translate: -50% -50%;
-  animation: fw-glow var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
-}
-.fw.burst {
-  animation-name: fw-burst;
-  animation-timing-function: cubic-bezier(0.12, 0.75, 0.3, 1);
 }
 
 .lantern {
@@ -460,16 +455,6 @@ button.row {
   0%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
   45%, 55% { opacity: 1; scale: 1; rotate: 45deg; }
 }
-@keyframes fw-glow {
-  0%, 100% { opacity: var(--o1, 0.72); scale: 0.95; }
-  50% { opacity: var(--o2, 1); scale: 1.03; }
-}
-@keyframes fw-burst {
-  0% { opacity: 0; scale: 0.15; }
-  8% { opacity: 1; }
-  55% { opacity: 0.95; scale: 1; }
-  100% { opacity: 0; scale: 1.14; }
-}
 @keyframes sway {
   0%, 100% { rotate: -1.8deg; }
   50% { rotate: 1.8deg; }
@@ -621,6 +606,12 @@ button.row {
   max-width: none;
   transform-origin: 50% 3%;
   animation: sconce-sway 5.5s ease-in-out var(--delay, 0s) infinite;
+}
+.hero-sconce-core {
+  top: 63%;
+  width: 68%;
+  height: 36%;
+  mix-blend-mode: screen;
 }
 
 /* =========================================================
@@ -785,11 +776,11 @@ button.row {
 }
 .garden-lamp {
   position: absolute;
-  width: 3.2%;
+  width: 5.4%;
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff6d0 0 14%, rgba(255, 205, 110, 0.55) 34%, transparent 70%);
+  background: radial-gradient(circle, #fff6d0 0 18%, rgba(255, 205, 110, 0.58) 42%, transparent 74%);
   mix-blend-mode: screen;
   animation: flicker 2.6s ease-in-out var(--delay, 0s) infinite;
 }
@@ -982,8 +973,47 @@ button.row {
   border-radius: 50%;
   pointer-events: none;
   mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(255, 224, 140, 0.42) 0%, rgba(255, 188, 86, 0.14) 38%, transparent 70%);
-  animation: flicker 3.4s ease-in-out infinite;
+  transform-origin: 50% 8%;
+  background: radial-gradient(circle, rgba(255, 224, 140, 0.52) 0%, rgba(255, 188, 86, 0.18) 40%, transparent 72%);
+  animation: flicker var(--dur, 3.4s) ease-in-out var(--delay, 0s) infinite;
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.entry-lantern-glow.is-swinging {
+  animation:
+    flicker var(--dur, 3.4s) ease-in-out var(--delay, 0s) infinite,
+    lamp-swing calc(var(--dur, 5s) * 1.15) ease-in-out var(--delay, 0s) infinite;
+}
+
+.entry-lamp-core {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 28%;
+  height: 28%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe2 0%, rgba(255, 222, 130, 0.72) 45%, transparent 100%);
+  animation: lamp-pulse 2.4s ease-in-out var(--delay, 0s) infinite;
+}
+
+.entry-backdrop.is-lamp-flare .entry-lantern-glow {
+  filter: brightness(1.45);
+  transform: scale(1.18);
+}
+
+.entry-backdrop.is-lamp-flare .lantern {
+  filter: brightness(1.32) drop-shadow(0 0 10px rgba(255, 214, 120, 0.75));
+}
+
+@keyframes lamp-swing {
+  0%, 100% { rotate: -3.2deg; }
+  50% { rotate: 3.2deg; }
+}
+
+@keyframes lamp-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.18); }
 }
 
 .entry-col {
@@ -1315,6 +1345,16 @@ button.row {
   z-index: 4;
   animation: c-bloom-in 3.2s cubic-bezier(0.22, 0.85, 0.3, 1) both;
 }
+.c-blur-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: rgba(4, 11, 40, 0.16);
+  -webkit-backdrop-filter: blur(11px);
+  backdrop-filter: blur(11px);
+  animation: c-veil-sharpen 3.2s ease-out both;
+}
 .c-page--in-firework h1,
 .c-page--in-firework h2 {
   position: relative;
@@ -1336,17 +1376,20 @@ button.row {
 }
 
 @keyframes c-sky-dim {
-  0% { opacity: 1; transform: scale(1); filter: blur(0px) brightness(1); }
-  20% { opacity: 0.48; transform: scale(0.985); filter: blur(6px) brightness(0.5); }
-  38% { opacity: 0; transform: scale(0.965); filter: blur(14px) brightness(0.3); }
-  100% { opacity: 0; transform: scale(0.965); filter: blur(14px) brightness(0.3); }
+  0% { opacity: 1; transform: scale(1); }
+  22% { opacity: 0.42; transform: scale(0.985); }
+  40% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 0; transform: scale(0.97); }
 }
 @keyframes c-bloom-in {
-  0% { opacity: 0; transform: scale(1.06); filter: blur(22px) brightness(0.45); }
-  22% { opacity: 0.58; transform: scale(1.045); filter: blur(16px) brightness(0.58); }
-  46% { opacity: 0.82; transform: scale(1.025); filter: blur(10px) brightness(0.76); }
-  72% { opacity: 0.94; transform: scale(1.008); filter: blur(4px) brightness(0.92); }
-  94%, 100% { opacity: 1; transform: scale(1); filter: blur(0px) brightness(1); }
+  0% { opacity: 0; transform: scale(1.05); }
+  24% { opacity: 0.62; transform: scale(1.035); }
+  55% { opacity: 0.88; transform: scale(1.015); }
+  92%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes c-veil-sharpen {
+  0%, 58% { opacity: 1; }
+  94%, 100% { opacity: 0; }
 }
 @keyframes c-heading-sparkle {
   0% { opacity: 0; transform: scale(0.55); }
@@ -1355,7 +1398,8 @@ button.row {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-firework-stage {
+  .c-firework-stage,
+  .c-blur-veil {
     display: none !important;
   }
   .c-page--out-firework {
@@ -1564,7 +1608,6 @@ button.row {
   position: absolute;
   border-radius: 50%;
   background: radial-gradient(circle, #fff8d6 0%, #f5c962 45%, transparent 100%);
-  box-shadow: 0 0 8px rgba(255, 218, 125, 0.65);
   opacity: 0;
   will-change: transform, opacity;
   animation: ember-rise var(--dur, 10s) linear var(--delay, 0s) infinite;
@@ -1602,6 +1645,70 @@ button.row {
   animation: floor-sweep 6.5s ease-in-out 1.2s infinite;
 }
 
+.celebrate-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  user-select: none;
+  pointer-events: none;
+}
+
+.celebrate-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 48% at 50% 48%, rgba(4, 11, 41, 0.56) 0%, rgba(4, 11, 41, 0.28) 65%, transparent 100%),
+    linear-gradient(180deg, rgba(2, 7, 25, 0.22) 0%, transparent 22%, rgba(3, 10, 36, 0.34) 70%, rgba(2, 7, 25, 0.52) 100%);
+}
+
+.celebrate-water-shimmer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(108deg, transparent 36%, rgba(255, 224, 145, 0.18) 50%, transparent 64%) no-repeat;
+  background-size: 250% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+  animation: floor-sweep 7.2s ease-in-out 0.8s infinite;
+}
+
+.celebrate-chandelier {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  animation: lamp-swing var(--dur, 5.4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.celebrate-chandelier-glow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 228, 148, 0.46) 0%, rgba(255, 190, 88, 0.16) 44%, transparent 72%);
+  animation: flicker calc(var(--dur, 4s) * 0.65) ease-in-out var(--delay, 0s) infinite;
+}
+
+.chandelier-flame {
+  position: absolute;
+  width: 14%;
+  height: 14%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, #fffef0 0%, rgba(255, 218, 118, 0.8) 45%, transparent 100%);
+  animation: lamp-pulse 2.2s ease-in-out var(--delay, 0s) infinite;
+}
+
 .entry-fleur {
   animation: corner-gleam 4.5s ease-in-out infinite;
 }
@@ -1627,7 +1734,8 @@ button.row {
 
 @media (prefers-reduced-motion: reduce) {
   .ambient-embers,
-  .entry-floor-shimmer {
+  .entry-floor-shimmer,
+  .celebrate-water-shimmer {
     display: none !important;
   }
 }
@@ -1688,8 +1796,7 @@ button.row {
   padding: calc(var(--u) * 1.1) calc(var(--u) * 3.2);
   border-radius: 999px;
   border: 1px solid rgba(233, 196, 114, 0.45);
-  background: rgba(4, 11, 41, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 11, 41, 0.84);
   color: #f4dca0;
   font-family: var(--font-serif);
   font-size: calc(var(--u) * 3.05);
@@ -1697,8 +1804,8 @@ button.row {
   line-height: 1.3;
   text-decoration: none;
   box-shadow:
-    0 4px 16px -4px rgba(0, 0, 0, 0.72),
-    0 0 18px -6px rgba(242, 200, 106, 0.25);
+    0 4px 14px -4px rgba(0, 0, 0, 0.72),
+    0 0 16px -6px rgba(242, 200, 106, 0.25);
   transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
