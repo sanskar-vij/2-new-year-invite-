@@ -131,6 +131,10 @@ export function HeroPanel() {
       <Stars seed={11} count={24} area={{ x0: 22, x1: 78, y0: 14, y1: 56 }} />
       <Stars seed={12} count={10} area={{ x0: 2, x1: 98, y0: 1, y1: 12 }} />
 
+      {/* Center sanctuary radial aura & inner hairline arch framing */}
+      <div className="hero-sanctuary-aura" aria-hidden />
+      <div className="hero-inner-arch" aria-hidden />
+
       <Firework kind="b" x="10%" y="8cqw" size={18} delay={-1} o1={0.6} o2={1} />
       <Firework kind="a" x="90%" y="10cqw" size={17} delay={-2.6} o1={0.6} o2={1} />
       <Firework kind="purple" x="50%" y="31cqw" size={24} delay={-0.4} dur={6} o1={0.5} o2={0.92} />
@@ -140,40 +144,64 @@ export function HeroPanel() {
       <Firework kind="d" x="81%" y="calc(100% - 48.6cqw - var(--u) * 37)" size={15} delay={-3.4} o1={0.7} />
 
       <div className="hero-content">
-        <Gap min={3} grow={3} />
-        <p
-          className="reveal gold-soft font-serif uppercase"
-          style={{ ...d(0.1), fontSize: u(4.05), letterSpacing: "0.045em", lineHeight: 1.2 }}
-        >
-          You&rsquo;re invited to our
-        </p>
-        <h1 className="flex flex-col items-center" style={{ marginTop: u(2.2) }}>
-          <span className="reveal block" style={d(0.25)}>
+        <Gap min={1.5} grow={1.8} />
+
+        <div className="reveal hero-kicker" style={d(0.08)}>
+          <span className="hero-kicker-line" aria-hidden />
+          <span className="gold-soft font-caps">The Mehta Family Invites You</span>
+          <span className="hero-kicker-line" aria-hidden />
+        </div>
+
+        <h1 className="flex flex-col items-center" style={{ marginTop: u(1.4) }}>
+          <span className="reveal block" style={d(0.22)}>
             <span
               className="gold-text embolden bleed inline-block font-serif"
-              style={{ fontSize: u(15.2), lineHeight: 1, letterSpacing: "-0.005em" }}
+              style={{ fontSize: u(14.6), lineHeight: 0.98, letterSpacing: "-0.005em" }}
             >
               New Year
             </span>
           </span>
-          <span className="reveal block" style={{ ...d(0.45), marginTop: u(-0.8) }}>
-            <span className="gold-text bleed inline-block font-script write-on" style={{ fontSize: u(27.5), lineHeight: 1.02 }}>
+          <span className="reveal relative block" style={{ ...d(0.38), marginTop: u(-1.2) }}>
+            <span className="gold-text bleed inline-block font-script write-on" style={{ fontSize: u(26.5), lineHeight: 0.98 }}>
               Party
             </span>
+            <img
+              src={ASSETS.svg.partySwash}
+              alt=""
+              aria-hidden
+              draggable={false}
+              className="hero-title-swash"
+            />
           </span>
         </h1>
-        <p
-          className="reveal cream-text font-serif uppercase"
-          style={{ ...d(0.65), fontSize: u(3.65), letterSpacing: "0.04em", lineHeight: 1.45, marginTop: u(1.4) }}
-        >
-          Let&rsquo;s welcome
-          <br />
-          the new year together
-        </p>
-        <Gap min={4} grow={1} />
-        <div className="reveal" style={d(0.8)}>
-          <Year2027 />
+
+        <div style={{ marginTop: u(1.2) }}>
+          <Divider width={54} variant="flourish" className="reveal" style={d(0.52)} />
         </div>
+
+        <Gap min={1.5} grow={1} />
+
+        <div className="reveal hero-year-stage" style={d(0.68)}>
+          <Year2027 />
+          <span className="hero-year-pedestal" aria-hidden />
+        </div>
+
+        <Gap min={1.5} grow={0.9} />
+
+        <p
+          className="reveal gold-soft bleed font-swash"
+          style={{ ...d(0.82), fontSize: u(5.15), lineHeight: 1.28 }}
+        >
+          Let&rsquo;s welcome the new year together
+        </p>
+
+        <div className="reveal hero-date-pill font-caps" style={{ ...d(0.92), marginTop: u(1.8) }}>
+          <span>31st Dec 2026</span>
+          <span className="hero-date-dot" aria-hidden>&bull;</span>
+          <span>7:00 PM Onwards</span>
+        </div>
+
+        <Gap min={2} grow={1.2} />
       </div>
 
       {/* glints on the golden floor */}
@@ -183,6 +211,7 @@ export function HeroPanel() {
       <Spark x="84%" y="calc(100% - 22cqw)" size={7} delay={2.8} dur={3.4} />
       <Spark x="30%" y="calc(100% - 8cqw)" size={5} delay={3.4} dur={3.8} />
 
+      <div className="hero-frame" aria-hidden />
       <img src={IMG.corner} alt="" aria-hidden draggable={false} className="corner bl hero-corner" />
       <img src={IMG.corner} alt="" aria-hidden draggable={false} className="corner br hero-corner" />
     </Panel>

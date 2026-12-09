@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import { ASSETS, EVENT, u } from "../lib";
+import { ASSETS, u } from "../lib";
 import { newYearMusic } from "../utils/newYearMusic";
-import { Firework, Lantern, Spark, Stars } from "./Decor";
-import { CalendarIcon, ClockIcon, PinIcon } from "./Icons";
+import { Firework, Frame, Lantern, Spark, Stars } from "./Decor";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
@@ -136,104 +135,82 @@ export function EntryGate({
 
         {/* Main vertical invitation gate layout */}
         <div className="entry-col">
-          <div aria-hidden style={{ flex: "1.9 1 0px", minHeight: u(15) }} />
+          <div aria-hidden style={{ flex: "1.1 1 0px", minHeight: u(7.5) }} />
 
-          <FleurDivider width={48} delay={0.05} />
+          {/* Royal Arched Cover Crest Card */}
+          <div className="reveal entry-cover-card" style={d(0.05)}>
+            <div className="entry-year-pill reveal" style={d(0.1)}>
+              <span className="entry-year-diamond" aria-hidden />
+              <span className="gold-soft font-caps">New Year&rsquo;s Eve &middot; 2027</span>
+              <span className="entry-year-diamond" aria-hidden />
+            </div>
 
-          <p
-            className="reveal gold-soft font-serif uppercase"
-            style={{ ...d(0.15), fontSize: u(3.35), letterSpacing: "0.14em", lineHeight: 1.2, marginTop: u(1.4) }}
-          >
-            You&rsquo;re invited to our
-          </p>
+            <p
+              className="reveal gold-soft font-caps uppercase"
+              style={{ ...d(0.18), fontSize: u(3.15), letterSpacing: "0.2em", lineHeight: 1.2, marginTop: u(2.4) }}
+            >
+              You&rsquo;re invited to our
+            </p>
 
-          <h1 className="flex flex-col items-center" style={{ marginTop: u(1) }}>
-            <span className="reveal block" style={d(0.25)}>
-              <span
-                className="gold-text embolden bleed inline-block font-serif"
-                style={{ fontSize: u(14.8), lineHeight: 0.98, letterSpacing: "-0.005em" }}
-              >
-                New Year
+            <h1 className="flex flex-col items-center" style={{ marginTop: u(0.8) }}>
+              <span className="reveal block" style={d(0.28)}>
+                <span
+                  className="gold-text embolden bleed inline-block font-serif"
+                  style={{ fontSize: u(13.6), lineHeight: 0.98, letterSpacing: "-0.005em" }}
+                >
+                  New Year
+                </span>
               </span>
-            </span>
-            <span className="reveal relative block" style={{ ...d(0.4), marginTop: u(-1.2) }}>
-              <span
-                className="gold-text bleed inline-block font-script write-on"
-                style={{ fontSize: u(25.5), lineHeight: 0.98 }}
-              >
-                Party
+              <span className="reveal relative block" style={{ ...d(0.42), marginTop: u(-1.2) }}>
+                <span
+                  className="gold-text bleed inline-block font-script write-on"
+                  style={{ fontSize: u(24), lineHeight: 0.98 }}
+                >
+                  Party
+                </span>
+                <img
+                  src={ASSETS.svg.partySwash}
+                  alt=""
+                  aria-hidden
+                  draggable={false}
+                  className="entry-swash"
+                />
+                <Spark x="18%" y="56%" size={5.2} delay={0.6} dur={3} />
+                <Spark x="14%" y="80%" size={4.2} delay={1.5} dur={3.5} />
+                <Spark x="64%" y="76%" size={4.6} delay={2.2} dur={3.2} />
               </span>
-              <img
-                src={ASSETS.svg.partySwash}
-                alt=""
-                aria-hidden
-                draggable={false}
-                className="entry-swash"
-              />
-              <Spark x="18%" y="56%" size={5.2} delay={0.6} dur={3} />
-              <Spark x="14%" y="80%" size={4.2} delay={1.5} dur={3.5} />
-              <Spark x="64%" y="76%" size={4.6} delay={2.2} dur={3.2} />
-            </span>
-          </h1>
+            </h1>
 
-          <p
-            className="reveal cream-text font-serif uppercase"
-            style={{
-              ...d(0.55),
-              fontSize: u(3.25),
-              letterSpacing: "0.14em",
-              lineHeight: 1.48,
-              marginTop: u(1.2),
-            }}
-          >
-            Let&rsquo;s welcome
-            <br />
-            the new year together
-          </p>
+            <div style={{ marginTop: u(1.8) }}>
+              <FleurDivider width={44} delay={0.55} />
+            </div>
 
-          <div style={{ marginTop: u(2.2) }}>
-            <FleurDivider width={50} delay={0.65} />
-          </div>
+            <p
+              className="reveal cream-text font-serif uppercase"
+              style={{
+                ...d(0.65),
+                fontSize: u(3.05),
+                letterSpacing: "0.14em",
+                lineHeight: 1.45,
+                marginTop: u(1.6),
+              }}
+            >
+              Let&rsquo;s welcome 2027 together
+            </p>
 
-          {/* 3-column summary matching reference layout */}
-          <div className="reveal entry-meta" style={{ ...d(0.75), marginTop: u(2.6) }}>
-            <div className="entry-meta-cell">
-              <CalendarIcon size={7.2} />
-              <p>
-                {EVENT.dateLine1}
-                <br />
-                31st December
-                <br />
-                2026
-              </p>
-            </div>
-            <span className="entry-meta-sep" aria-hidden />
-            <div className="entry-meta-cell">
-              <ClockIcon size={7.2} />
-              <p>
-                7:00 PM
-                <br />
-                Onwards
-              </p>
-            </div>
-            <span className="entry-meta-sep" aria-hidden />
-            <div className="entry-meta-cell">
-              <PinIcon size={7.2} />
-              <p>
-                The Grand
-                <br />
-                Celebration Hall
-                <br />
-                New Delhi - 110001
-              </p>
-            </div>
+            <p
+              className="reveal gold-text bleed font-swash"
+              style={{ ...d(0.75), fontSize: u(6.2), lineHeight: 1.25, marginTop: u(1.1) }}
+            >
+              The Mehta Family
+            </p>
           </div>
 
           {/* Open showcase space over the lounge, skyline & lotus floor */}
-          <div aria-hidden style={{ flex: "3.2 1 0px", minHeight: u(20) }} />
+          <div aria-hidden style={{ flex: "2.4 1 0px", minHeight: u(11) }} />
 
-          {/* Ornate TAP TO ENTER button */}
-          <div className="reveal reveal-zoom relative" style={d(0.9)}>
+          {/* Luminous Royal Seal TAP TO ENTER button */}
+          <div className="reveal reveal-zoom relative" style={d(0.85)}>
             <button
               type="button"
               onClick={handleEnter}
@@ -241,6 +218,7 @@ export function EntryGate({
               aria-label="Tap to enter the New Year Party 2027 invitation"
             >
               <span className="tap-enter-glow" aria-hidden />
+              <span className="tap-enter-orbit" aria-hidden />
               <img
                 src={ASSETS.svg.tapEnterFrame}
                 alt=""
@@ -255,7 +233,7 @@ export function EntryGate({
                   <span className="tap-ring tap-ring-2" />
                   <img src={ASSETS.svg.tapHand} alt="" draggable={false} className="tap-hand-ico" />
                 </span>
-                <span className="gold-text font-serif uppercase tap-enter-label">
+                <span className="gold-text font-caps uppercase tap-enter-label">
                   Tap to Enter
                 </span>
               </span>
@@ -266,18 +244,18 @@ export function EntryGate({
             <Spark x="86%" y="80%" size={4.5} delay={0.8} dur={2.9} />
           </div>
 
-          <div aria-hidden style={{ flex: "0.45 1 0px", minHeight: u(1.6) }} />
+          <div aria-hidden style={{ flex: "0.4 1 0px", minHeight: u(1.4) }} />
 
-          <FleurDivider width={46} delay={1.0} />
+          <FleurDivider width={44} delay={0.95} />
 
           <p
-            className="reveal gold-soft font-serif uppercase"
+            className="reveal gold-soft font-caps uppercase"
             style={{
-              ...d(1.08),
-              fontSize: u(2.85),
-              letterSpacing: "0.24em",
+              ...d(1.04),
+              fontSize: u(2.7),
+              letterSpacing: "0.22em",
               lineHeight: 1.3,
-              marginTop: u(1.2),
+              marginTop: u(1.1),
             }}
           >
             Celebrate <span className="entry-dot">&bull;</span> Dance <span className="entry-dot">&bull;</span> Enjoy
@@ -285,6 +263,8 @@ export function EntryGate({
 
           <div aria-hidden style={{ flex: "0.9 1 0px", minHeight: u(4.5) }} />
         </div>
+
+        <Frame />
       </section>
     </div>
   );
